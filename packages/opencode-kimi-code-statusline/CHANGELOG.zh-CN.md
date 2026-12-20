@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+_暂无变更。_
+
+## 1.1.2 - 2026-12-20
+
 ### 变更
 
 - 将包许可证改为 MIT + No Claude License（MITNC-1.0）。

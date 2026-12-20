@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+_None yet._
+
+## 1.1.2 - 2026-12-20
+
 ### Changed
 
 - Relicense the package under the MIT + No Claude License (MITNC-1.0).
