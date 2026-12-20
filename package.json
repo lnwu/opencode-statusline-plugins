@@ -1,7 +1,7 @@
 {
   "name": "opencode-statusline-plugins",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "workspaces": [
     "packages/*"
   ],

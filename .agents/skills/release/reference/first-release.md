@@ -51,11 +51,12 @@ trusted-publisher-claim` keeps `latest` off the stub until the real release.
 
 ```sh
 mkdir -p /tmp/oc-<pkg>-stub && cd /tmp/oc-<pkg>-stub
+cp <repo>/LICENSE .
 cat > package.json <<'EOF'
 {
   "name": "<pkg>",
   "version": "0.0.0",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lnwu/opencode-statusline-plugins.git",
