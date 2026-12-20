@@ -7,6 +7,7 @@
 ### Changed
 
 - Correct the README's requirements, plan table, account-label, `∞`, and `Copilot —` descriptions, and link the changelog.
+- Relicense the package under the MIT + No Claude License (MITNC-1.0).
 
 ### Fixed
 

@@ -15,4 +15,5 @@ test("the packed tarball ships, installs, and exposes its entries", async () => 
     imports: [PACKAGE_NAME, `${PACKAGE_NAME}/rpc`],
   });
   expect(files).toContain("package/package.json");
+  expect(files).toContain("package/LICENSE");
 }, 360_000);

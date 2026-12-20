@@ -7,6 +7,7 @@
 ### 变更
 
 - 修正 README 中的环境要求、计划表格、账号标签、`∞` 与 `Copilot —` 的说明，并链接到变更日志。
+- 将包许可证改为 MIT + No Claude License（MITNC-1.0）。
 
 ### 修复
 
