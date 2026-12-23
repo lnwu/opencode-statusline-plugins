@@ -1,7 +1,7 @@
 /** @jsxImportSource @opentui/solid */
 import { Plugin, usePlugin } from "@opencode/plugin/tui";
 import type { RGBA } from "@opentui/core";
-import { createSignal } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import { resolveLanguage, type Language } from "core/language";
 import {
   createSessionProvider,
@@ -20,12 +20,12 @@ const KIMI_PROVIDER_IDS = new Set<string | undefined>([
 
 const LABELS = {
   en: {
-    full: { rolling: "5h", weekly: "Weekly" },
-    compact: { rolling: "5H", weekly: "W" },
+    full: { rolling: "5h", monthly: "Monthly" },
+    compact: { rolling: "5H", monthly: "M" },
   },
   "zh-CN": {
-    full: { rolling: "5h", weekly: "周" },
-    compact: { rolling: "5H", weekly: "周" },
+    full: { rolling: "5h", monthly: "月" },
+    compact: { rolling: "5H", monthly: "月" },
   },
 } as const;
 
@@ -45,29 +45,50 @@ function KimiUsage(props: {
 
   return (
     <QuotaStatusline enabled={isKimi} title="Kimi" color={muted} usage={usage}>
-      {(u, density) =>
-        density === "minimal" ? (
-          <QuotaSegment
-            label={props.labels.compact.weekly}
-            win={u().weekly}
-            detailed={false}
-          />
-        ) : (
+      {(u, density) => {
+        if (density === "minimal")
+          return (
+            <Show
+              when={u().monthly}
+              fallback={
+                <QuotaSegment
+                  label={props.labels.compact.rolling}
+                  win={u().rolling}
+                  detailed={false}
+                />
+              }
+            >
+              {(monthly) => (
+                <QuotaSegment
+                  label={props.labels.compact.monthly}
+                  win={monthly()}
+                  detailed={false}
+                />
+              )}
+            </Show>
+          );
+        return (
           <>
             <QuotaSegment
               label={props.labels[density].rolling}
               win={u().rolling}
               detailed={density === "full"}
             />
-            <Separator />
-            <QuotaSegment
-              label={props.labels[density].weekly}
-              win={u().weekly}
-              detailed={density === "full"}
-            />
+            <Show when={u().monthly}>
+              {(monthly) => (
+                <>
+                  <Separator />
+                  <QuotaSegment
+                    label={props.labels[density].monthly}
+                    win={monthly()}
+                    detailed={density === "full"}
+                  />
+                </>
+              )}
+            </Show>
           </>
-        )
-      }
+        );
+      }}
     </QuotaStatusline>
   );
 }

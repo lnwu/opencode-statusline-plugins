@@ -22,9 +22,9 @@ const usageSchema = {
   type: "object",
   properties: {
     rolling: windowSchema,
-    weekly: windowSchema,
+    monthly: windowSchema,
   },
-  required: ["rolling", "weekly"],
+  required: ["rolling"],
   additionalProperties: false,
 };
 
