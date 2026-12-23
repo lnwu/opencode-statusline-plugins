@@ -14,7 +14,7 @@
 | ------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | [`opencode-go-statusline`](packages/opencode-go-statusline)               | 🐹 OpenCode Go：滚动 5 小时 / 每周 / 每月           | [![npm version](https://img.shields.io/npm/v/opencode-go-statusline)](https://www.npmjs.com/package/opencode-go-statusline)               |
 | [`opencode-copilot-statusline`](packages/opencode-copilot-statusline)     | 🤖 GitHub Copilot：premium requests / chat          | [![npm version](https://img.shields.io/npm/v/opencode-copilot-statusline)](https://www.npmjs.com/package/opencode-copilot-statusline)     |
-| [`opencode-kimi-code-statusline`](packages/opencode-kimi-code-statusline) | 🌙 Kimi Code（Kimi For Coding）：滚动 5 小时 / 每周 | [![npm version](https://img.shields.io/npm/v/opencode-kimi-code-statusline)](https://www.npmjs.com/package/opencode-kimi-code-statusline) |
+| [`opencode-kimi-code-statusline`](packages/opencode-kimi-code-statusline) | 🌙 Kimi Code（Kimi For Coding）：滚动 5 小时 / 每月 | [![npm version](https://img.shields.io/npm/v/opencode-kimi-code-statusline)](https://www.npmjs.com/package/opencode-kimi-code-statusline) |
 
 ## 📦 安装
 

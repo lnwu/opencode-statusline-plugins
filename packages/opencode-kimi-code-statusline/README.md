@@ -11,12 +11,12 @@ Display your Kimi For Coding (Kimi Code) subscription quota in the OpenCode TUI 
 
 ## ✨ Features
 
-- Live **rolling 5h / weekly** usage percentages in the prompt footer (`Kimi 5h 63% · Weekly 18%`)
-- Reset countdowns on terminals 120 columns or wider; 80–119 columns use short labels (`5H`, `W`), and narrower terminals show the weekly window only
+- Live **rolling 5h / monthly** usage percentages in the prompt footer (`Kimi 5h 63% · Monthly 18%`)
+- Reset countdowns on terminals 120 columns or wider; 80–119 columns use short labels (`5H`, `M`), and narrower terminals show the monthly window only, or the 5-hour window when no monthly quota is reported
 - Color feedback on each segment: subdued normally, warning at ≥70%, error at ≥90%
 - Only appears for sessions whose model provider is `kimi-code-plan-global` or `kimi-code-plan-cn`
 - Usage refreshes about once per minute
-- Labels follow your terminal locale (`5h / Weekly` or `5h / 周`), overridable with the `language` option
+- Labels follow your terminal locale (`5h / Monthly` or `5h / 月`), overridable with the `language` option
 
 ## 📋 Requirements
 
@@ -31,7 +31,7 @@ opencode plugin add opencode-kimi-code-statusline
 
 ## 🌐 Language
 
-Labels follow your terminal locale by default: `zh*` locales show `5h / 周`, everything else shows `5h / Weekly`.
+Labels follow your terminal locale by default: `zh*` locales show `5h / 月`, everything else shows `5h / Monthly`.
 
 Override it with the plugin's `language` option in the OpenCode config (`opencode.json` or `opencode.jsonc`):
 
@@ -49,20 +49,20 @@ Override it with the plugin's `language` option in the OpenCode config (`opencod
 | Value              | Display                                                 |
 | ------------------ | ------------------------------------------------------- |
 | `"auto"` (default) | Detect from `LC_ALL`, `LC_MESSAGES`, `LANGUAGE`, `LANG` |
-| `"en"`             | `5h / Weekly`                                           |
-| `"zh-CN"` / `"zh"` | `5h / 周`                                               |
+| `"en"`             | `5h / Monthly`                                          |
+| `"zh-CN"` / `"zh"` | `5h / 月`                                               |
 
 A `language` set for the plugin in `cli.json` takes precedence over the one in `opencode.json`.
 
 ## 📈 What the percentages mean
 
-| Case                                                                                                                                                            | Example      |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| Rolling 5-hour                                                                                                                                                  | `5h 63%`     |
-| Weekly                                                                                                                                                          | `Weekly 18%` |
-| No successful fetch yet for the session's plan: first fetch running, not signed in, credential unresolvable or rejected, API unreachable or unexpected response | `Kimi —`     |
+| Case                                                                                                                                                            | Example       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Rolling 5-hour                                                                                                                                                  | `5h 63%`      |
+| Monthly                                                                                                                                                         | `Monthly 18%` |
+| No successful fetch yet for the session's plan: first fetch running, not signed in, credential unresolvable or rejected, API unreachable or unexpected response | `Kimi —`      |
 
-Both percentages are **used** percentages of their own window, and each countdown targets that window's reset time. After one successful fetch, the statusline keeps the last values when a later fetch fails.
+Each percentage is the **used** percentage of its own window, and each countdown targets that window's reset time. The monthly quota is shared. When the API reports no monthly quota, only the 5-hour window is shown. After one successful fetch, the statusline keeps the last values when a later fetch fails.
 
 ## 🩺 Troubleshooting
 

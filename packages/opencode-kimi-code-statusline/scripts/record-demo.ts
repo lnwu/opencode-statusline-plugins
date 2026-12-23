@@ -4,7 +4,7 @@
 // pane, wrapped in `asciinema rec`, driven with tmux send-keys, then
 // rendered by `terminal-record` to an animated SVG (plus the asciicast
 // master). Two takes, one per locale, because the footer labels are bilingual
-// (`5h / Weekly` vs `5h / 周`) — the only difference between them is the
+// (`5h / Monthly` vs `5h / 月`) — the only difference between them is the
 // pane's `LANG` and the prompt.
 //
 // Uses the developer's own OpenCode configuration and Kimi For Coding
@@ -41,7 +41,7 @@ import { parseRecordDemoArgs, type RecordDemoCli } from "core/record-demo-cli";
 
 const PACKAGE_ROOT = resolve(import.meta.dir, "..");
 
-// The terminal locale drives the statusline labels (`5h / Weekly` vs `5h / 周`).
+// The terminal locale drives the statusline labels (`5h / Monthly` vs `5h / 月`).
 const CLI: RecordDemoCli = {
   defaultModel: { providerID: "kimi-code-plan-global", id: "kimi-for-coding" },
   takes: [

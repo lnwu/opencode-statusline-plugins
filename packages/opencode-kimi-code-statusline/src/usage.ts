@@ -1,15 +1,15 @@
 // Mapping from the Kimi For Coding usage API to the statusline usage value.
 //
-// `GET /coding/v1/usages` returns the subscription's two quota windows: a
-// rolling 5-hour window and the weekly window. Each window appears twice — as
-// absolute numbers (`limits[].detail` for the rolling window, `usage` for the
-// weekly one) and as a precise pre-computed ratio (`usages.limit_5h` /
-// `usages.limit_7d`). The ratios are preferred; the absolute numbers are the
-// fallback. All numeric fields are JSON strings on the wire (`"100"`).
+// `GET /coding/v1/usages` reports the subscription's rolling 5-hour rate
+// window and the shared monthly quota pool. The rolling window comes from
+// `usages.limit_5h` (ratio `used_ratio` + `reset_time`) or falls back to the
+// 300-minute entry in `limits[]` (`detail` absolute counters). The monthly
+// window comes from `usages.limit_month_total`, falling back to
+// `usages.limit_month_code` when the total is not reported. All numeric fields
+// are JSON strings on the wire (`"100"`).
 //
-// The rolling window is identified by its 300-minute `window` length. The
-// response also carries a `booster_wallet` top-up balance, which OpenCode
-// never draws from, so it is ignored.
+// The legacy top-level `usage` counter (a 7-day window), `usages.limit_7d`,
+// and the `booster_wallet` top-up balance are ignored.
 export type UsageWindow = {
   /** Used percentage of the window, 0-100. */
   percent: number;
@@ -20,8 +20,8 @@ export type UsageWindow = {
 export type Usage = {
   /** Rolling 5-hour window. */
   rolling: UsageWindow;
-  /** Weekly window. */
-  weekly: UsageWindow;
+  /** Shared monthly quota, when reported. */
+  monthly?: UsageWindow;
 };
 
 const ROLLING_WINDOW_MINUTES = 300;
@@ -32,14 +32,15 @@ export function parseUsage(body: unknown): Usage | undefined {
   const rolling =
     (usages ? fromRatio(usages.limit_5h) : undefined) ??
     fromLimits(body.limits);
-  const weekly =
-    (usages ? fromRatio(usages.limit_7d) : undefined) ??
-    fromAbsolute(body.usage);
-  if (!rolling || !weekly) return undefined;
-  return { rolling, weekly };
+  if (!rolling) return undefined;
+  const monthly = usages
+    ? (fromRatio(usages.limit_month_total) ??
+      fromRatio(usages.limit_month_code))
+    : undefined;
+  return monthly ? { rolling, monthly } : { rolling };
 }
 
-/** `usages.limit_5h` / `limit_7d`: `{ used_ratio, reset_time }`. */
+/** `usages.limit_5h` / `limit_month_total` / `limit_month_code`: `{ used_ratio, reset_time }`. */
 function fromRatio(value: unknown): UsageWindow | undefined {
   if (!isRecord(value)) return undefined;
   const ratio = asNumber(value.used_ratio);

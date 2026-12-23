@@ -41,7 +41,7 @@ const CASES: CaseSpec[] = [
     height: 20,
     model: { providerID: "kimi-code-plan-global", id: "kimi-for-coding" },
     prompt: "Reply with the single word: ok",
-    expect: [/Kimi 5h \d+%/, /Weekly \d+%/, /\bok\b/],
+    expect: [/Kimi 5h \d+%/, /\bok\b/],
   },
   {
     // Labels follow the terminal locale (no language option configured).
@@ -51,7 +51,7 @@ const CASES: CaseSpec[] = [
     language: "zh-CN",
     model: { providerID: "kimi-code-plan-global", id: "kimi-for-coding" },
     prompt: "Reply with the single word: ok",
-    expect: [/Kimi 5h \d+%/, /周 \d+%/],
+    expect: [/Kimi 5h \d+%/],
   },
   {
     // The statusline is hidden for sessions whose provider is not a Kimi plan.
@@ -69,7 +69,7 @@ const CASES: CaseSpec[] = [
       },
     },
     expect: [/Stub Model/],
-    reject: [/Kimi/, /5h \d+%/, /Weekly \d+%/],
+    reject: [/Kimi/, /5h \d+%/, /Monthly \d+%/],
   },
   {
     // Unresolvable credential: the statusline still renders, as `Kimi —`.

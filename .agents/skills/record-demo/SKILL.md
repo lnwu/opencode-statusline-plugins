@@ -28,7 +28,7 @@ builds its own take list and calls `recordDemo`:
 - **`opencode-copilot-statusline`** — a single take, since the statusline has
   no localizable text. Output is `assets/demo.svg` (no locale suffix).
 - **`opencode-kimi-code-statusline`** — two takes (`en`, `zh-CN`), because the
-  footer labels are bilingual (`5h / Weekly` vs `5h / 周`); output is
+  footer labels are bilingual (`5h / Monthly` vs `5h / 月`); output is
   `assets/demo.en.svg` / `assets/demo.zh-CN.svg`.
 
 The recorded TUI is `opencode --standalone` (a private server; the
@@ -129,7 +129,7 @@ passing the flag every time:
 - Check the window title (`opencode`), the opening frame (home screen with the
   logo), the prompt typing, the finished reply, and the footer quota (go:
   `Go 5h … · Weekly … · Monthly …`, `周` / `月` for zh-CN; copilot:
-  `Copilot NN% (…)`; kimi: `Kimi 5h … · Weekly …`, `周` for zh-CN). Confirm
+  `Copilot NN% (…)`; kimi: `Kimi 5h … · Monthly …`, `月` for zh-CN). Confirm
   the model line matches the take's model and the palette matches the
   requested `--tui-theme`, that no cursor block is rendered, and grep the SVG
   for `U+FFFD`.

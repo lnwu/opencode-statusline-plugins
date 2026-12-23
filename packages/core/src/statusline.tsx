@@ -31,7 +31,7 @@ const COMPACT_WIDTH = 80;
 
 /**
  * How much the statusline shows: `full` (full labels and reset countdowns),
- * `compact` (short labels, no countdowns), or `minimal` (the weekly window
+ * `compact` (short labels, no countdowns), or `minimal` (a single window
  * only).
  */
 export type Density = "full" | "compact" | "minimal";
@@ -94,7 +94,7 @@ export type QuotaWindow = {
 };
 
 /**
- * One quota segment (`5h 3%`, `Weekly 12% (4h5m)`), colored by usage; the
+ * One quota segment (`5h 3%`, `Monthly 12% (4h5m)`), colored by usage; the
  * countdown is appended when `detailed`.
  */
 export function QuotaSegment(props: {
