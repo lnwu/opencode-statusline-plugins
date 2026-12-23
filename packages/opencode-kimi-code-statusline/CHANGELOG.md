@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+_None yet._
+
+## 1.2.0 - 2026-12-24
+
 ### Changed
 
 - Show the rolling 5-hour and shared monthly quota in the statusline, replacing the removed weekly window.
