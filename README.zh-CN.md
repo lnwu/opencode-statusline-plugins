@@ -1,6 +1,6 @@
 # opencode-statusline-plugins
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
 [English](README.md) | **简体中文**
 
@@ -28,4 +28,4 @@ opencode plugin add opencode-go-statusline
 
 ## 📄 许可证
 
-[MIT + No Claude License (MITNC-1.0)](LICENSE)
+[MIT + No Capture License (MITNC-1.1)](LICENSE)

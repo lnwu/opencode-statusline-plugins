@@ -247,8 +247,8 @@ CI.
 - Published packages ship `dist/` only: `files: ["dist"]` and every `exports`
   entry points at a built bundle. `src/` is dev-only. `core` is inlined into
   each plugin's bundles.
-- All code is licensed under MIT + No Claude License (MITNC-1.0)
-  (`LicenseRef-MITNC-1.0`): root and every published package `LICENSE` are
+- All code is licensed under MIT + No Capture License (MITNC-1.1)
+  (`LicenseRef-MITNC-1.1`): root and every published package `LICENSE` are
   identical (copyright `lnwu`, 2026), `package.json` uses
   `"license": "SEE LICENSE IN LICENSE"`, and npm always ships a package's
   `LICENSE` despite `files: ["dist"]`. `core` has no license field.
